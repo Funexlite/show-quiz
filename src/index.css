@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Rubik", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bungee", Impact, sans-serif;
+  --color-stage: #0e0b2b;
+  --color-stage-2: #1a1547;
+  --color-bulb: #ffd23f;
+  --color-go: #4ee3a0;
+  --color-stop: #ff5d73;
+  --color-hot: #ff4fd8;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% -5%, rgb(255 79 216 / 0.38), transparent),
+    radial-gradient(ellipse 50% 40% at 100% 100%, rgb(255 210 63 / 0.12), transparent),
+    var(--color-stage);
+  background-attachment: fixed;
+}
+
+.bulbs {
+  background-image: radial-gradient(circle, var(--color-bulb) 2.5px, transparent 3px);
+  background-size: 20px 8px;
+  background-repeat: repeat-x;
+  animation: twinkle 1.6s steps(2, jump-none) infinite;
+}
+@keyframes twinkle {
+  50% { opacity: 0.35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bulbs { animation: none; }
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-bulb);
+  outline-offset: 3px;
+}
