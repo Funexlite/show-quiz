@@ -19,3 +19,6 @@ export function summarize(questions, answers) {
     total: questions.length,
   };
 }
+
+export const shuffle = (list) =>
+  list.map((item) => [Math.random(), item]).sort((a, b) => a[0] - b[0]).map(([, item]) => item);
